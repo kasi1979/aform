@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(to right, #e3f2fd, #bbdefb);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 0;
+        }
+
+        .container {
+            background-color: #fff;
+            width: 90%;
+            max-width: 600px;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0d47a1;
+            margin-bottom: 25px;
+        }
+
+        form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        /* Styling for disabled fields */
+        input:disabled,
+        select:disabled {
+            background-color: #f5f5f5;
+            cursor: not-allowed;
+        }
+        
+        input:not(:disabled):focus,
+        select:not(:disabled):focus {
+            border-color: #1976d2;
+            outline: none;
+            box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);
+        }
+
+        .radio-group,
+        .checkbox-group {
+            margin-bottom: 18px;
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            font-weight: normal;
+            margin-right: 15px;
+        }
+        
+        /* Specific styling for radio button labels */
+        .radio-group input[type="radio"] + label {
+             display: inline;
+        }
+
+        fieldset {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #0d47a1;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #1565c0;
+        }
+        
+        button:disabled {
+            background-color: #90caf9;
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Student Registration Form</h2>
+
+        <form method="post" action="form.php" id="registrationForm">
+
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name"
+                minlength="3" maxlength="20"
+                pattern="[A-Za-z\s]{3,20}"
+                oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, ''); validateField('name', 'dob')"
+                title="Only letters allowed (3–20 characters)"
+                required>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob" min="2000-12-31" max="2008-12-31" 
+                onblur="validateField('dob', 'genderGroup')"
+                required disabled>
+
+            <div class="radio-group" id="genderGroup">
+                <label>Gender:</label>
+                <input type="radio" id="male" name="gender" value="male" 
+                    onclick="validateRadioGroup('gender')" required disabled>
+                <label for="male">Male</label>
+
+                <input type="radio" id="female" name="gender" value="female" 
+                    onclick="validateRadioGroup('gender')" disabled>
+                <label for="female">Female</label>
+
+                <input type="radio" id="other" name="gender" value="other" 
+                    onclick="validateRadioGroup('gender')" disabled>
+                <label for="other">Other</label>
+            </div>
+
+            <label for="father">Father's Name:</label>
+            <input type="text" id="father" name="father"
+                minlength="3" maxlength="20"
+                pattern="[A-Za-z\s]{3,20}"
+                oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, ''); checkParentGroup()"
+                title="Only letters allowed (3–20 characters)" disabled>
+
+            <label for="mother">Mother's Name:</label>
+            <input type="text" id="mother" name="mother"
+                minlength="3" maxlength="20"
+                pattern="[A-Za-z\s]{3,20}"
+                oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, ''); checkParentGroup()"
+                title="Only letters allowed (3–20 characters)" disabled>
+
+            <label for="guardian">Guardian's Name:</label>
+            <input type="text" id="guardian" name="guardian"
+                oninput="checkParentGroup()" disabled>
+
+            <label for="number">Mobile Number:</label>
+            <input type="tel" id="number" name="number"
+                pattern="[0-9]{10}" maxlength="10"
+                oninput="this.value = this.value.replace(/[^0-9]/g, ''); validateField('number', 'address')"
+                placeholder="Enter 10-digit number" required disabled>
+
+            <label for="address">Address:</label>
+            <input type="text" id="address" name="address" 
+                oninput="validateField('address', 'mail')"
+                required disabled>
+
+            <label for="mail">Email ID:</label>
+            <input type="email" id="mail" name="mail" placeholder="example@email.com" 
+                oninput="validateField('mail', 'course')"
+                required disabled>
+
+            <label for="course">Select Course:</label>
+            <select id="course" name="course" onchange="showCourses(); validateSelect('course', 'activities')" required disabled>
+                <option value="">--Select--</option>
+                <option value="ug">Undergraduate (UG)</option>
+                <option value="pg">Postgraduate (PG)</option>
+            </select>
+
+            <div id="ugCourses" style="display:none;">
+                <label for="ugCourse">UG Course:</label>
+                <select id="ugCourse" name="ugCourse">
+                    <option value="bsc">B.Sc</option>
+                    <option value="bca">BCA</option>
+                    <option value="bcom">B.Com</option>
+                    <option value="ba">BA</option>
+                </select>
+            </div>
+
+            <div id="pgCourses" style="display:none;">
+                <label for="pgCourse">PG Course:</label>
+                <select id="pgCourse" name="pgCourse">
+                    <option value="msc">M.Sc</option>
+                    <option value="mca">MCA</option>
+                    <option value="mcom">M.Com</option>
+                    <option value="ma">MA</option>
+                </select>
+            </div>
+
+            <fieldset id="activities" disabled>
+                <legend>Extra Curricular Activities</legend>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="jrc" name="activity[]" value="JRC">
+                    <label for="jrc">JRC</label>
+
+                    <input type="checkbox" id="nss" name="activity[]" value="NSS">
+                    <label for="nss">NSS</label>
+
+                    <input type="checkbox" id="ncc" name="activity[]" value="NCC">
+                    <label for="ncc">NCC</label>
+
+                    <input type="checkbox" id="sports" name="activity[]" value="Sports">
+                    <label for="sports">Sports</label>
+                </div>
+            </fieldset>
+
+            <button type="submit" id="submitButton" disabled>Submit</button>
+        </form>
+    </div>
+
+    <script>
+        // List of all fields/groups that are sequentially controlled
+        const sequencedFields = [
+            'dob', 'father', 'mother', 'guardian', 'number', 
+            'address', 'mail', 'course', 'activities', 'submitButton'
+        ];
+
+        // --- Initial Setup ---
+        function initialDisable() {
+            sequencedFields.forEach(id => {
+                const element = document.getElementById(id);
+                if (element && id !== 'name') {
+                    if (element.tagName === 'INPUT' || element.tagName === 'SELECT' || element.tagName === 'BUTTON') {
+                        element.disabled = true;
+                    } else if (element.tagName === 'FIELDSET') {
+                        element.disabled = true;
+                    }
+                }
+            });
+
+            document.querySelectorAll('#genderGroup input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', initialDisable);
+
+
+        // --- Validation Functions ---
+
+        /**
+         * Validates a standard input/date/email/tel field and controls the next field.
+         */
+        function validateField(currentId, nextId) {
+            const currentElement = document.getElementById(currentId);
+            
+            // Checks if the field is valid using reportValidity(), which checks required, min, max, pattern, etc.
+            const isFilledAndValid = currentElement.reportValidity();
+            
+            // Logic to determine if the next field should be enabled.
+            let shouldEnableNext = false;
+
+            if (currentId === 'name' || currentId === 'dob' || currentId === 'number' || currentId === 'address' || currentId === 'mail') {
+                shouldEnableNext = isFilledAndValid;
+            } else if (currentId === 'father' || currentId === 'mother' || currentId === 'guardian') {
+                // Parent/guardian fields now use checkParentGroup for enabling 'number'.
+                checkParentGroup();
+                return; 
+            }
+
+            if (shouldEnableNext) {
+                enableNextField(nextId);
+            } else if (!isFilledAndValid && currentElement.required) {
+                // Disable everything from the next field if the current required field is invalid/cleared.
+                disableNextField(nextId);
+            }
+        }
+        
+        /**
+         * Logic to check if any of the Father, Mother, or Guardian fields are filled.
+         * If so, it enables the Mobile Number field.
+         */
+        function checkParentGroup() {
+            const father = document.getElementById('father').value.trim();
+            const mother = document.getElementById('mother').value.trim();
+            const guardian = document.getElementById('guardian').value.trim();
+            
+            const isAnyParentFieldFilled = father !== "" || mother !== "" || guardian !== "";
+
+            if (isAnyParentFieldFilled) {
+                enableNextField('number');
+            } else {
+                // If all three fields are cleared, disable the mobile number field and everything after it.
+                disableNextField('number');
+            }
+        }
+        
+        /**
+         * Validates a select field.
+         */
+        function validateSelect(currentId, nextId) {
+            const currentElement = document.getElementById(currentId);
+            if (currentElement.value !== "") {
+                enableNextField(nextId);
+            } else {
+                 disableNextField(nextId);
+            }
+        }
+
+
+        /**
+         * Validates a radio button group (gender).
+         */
+        function validateRadioGroup(name) {
+            const radios = document.getElementsByName(name);
+            let isChecked = Array.from(radios).some(radio => radio.checked);
+
+            if (isChecked) {
+                // Enable the entire parent/guardian group
+                enableParentGroup();
+            } else {
+                disableNextField('father');
+            }
+        }
+        
+        // Function to enable Father's, Mother's, and Guardian's names simultaneously
+        function enableParentGroup() {
+            document.getElementById('father').disabled = false;
+            document.getElementById('mother').disabled = false;
+            document.getElementById('guardian').disabled = false;
+            // Check if any field is already filled (e.g., in a subsequent form edit)
+            checkParentGroup(); 
+        }
+
+        // --- Enable/Disable Logic ---
+
+        /**
+         * Enables the next element in the sequence.
+         */
+        function enableNextField(nextId) {
+            const nextElement = document.getElementById(nextId);
+
+            if (nextElement) {
+                if (nextElement.tagName === 'INPUT' || nextElement.tagName === 'SELECT' || nextElement.tagName === 'BUTTON') {
+                    nextElement.disabled = false;
+                } else if (nextElement.id === 'genderGroup') {
+                    document.querySelectorAll('#genderGroup input[type="radio"]').forEach(radio => {
+                        radio.disabled = false;
+                    });
+                } else if (nextElement.tagName === 'FIELDSET') {
+                    nextElement.disabled = false;
+                    document.getElementById('submitButton').disabled = false;
+                }
+            }
+        }
+        
+        /**
+         * Disables the element at startId and all subsequent fields in the sequence.
+         */
+        function disableNextField(startId) {
+            let disabling = false;
+            
+            for (const id of sequencedFields) {
+                if (id === startId) {
+                    disabling = true;
+                }
+                
+                if (disabling) {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        if (element.tagName === 'INPUT' || element.tagName === 'SELECT' || element.tagName === 'BUTTON') {
+                            element.disabled = true;
+                            if (element.tagName === 'SELECT') {
+                                element.value = "";
+                                showCourses();
+                            }
+                        } else if (element.id === 'genderGroup') {
+                            document.querySelectorAll('#genderGroup input[type="radio"]').forEach(radio => {
+                                radio.disabled = true;
+                            });
+                        } else if (element.tagName === 'FIELDSET') {
+                            element.disabled = true;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        // --- Course Selection Logic ---
+        function showCourses() {
+            const courseSelect = document.getElementById('course');
+            const ugDiv = document.getElementById('ugCourses');
+            const pgDiv = document.getElementById('pgCourses');
+
+            ugDiv.style.display = 'none';
+            pgDiv.style.display = 'none';
+
+            if (courseSelect.value === 'ug') {
+                ugDiv.style.display = 'block';
+            } else if (courseSelect.value === 'pg') {
+                pgDiv.style.display = 'block';
+            }
+        }
+
+    </script>
+</body>
+</html>
